@@ -14,7 +14,7 @@
 const SORT_FIELDS = ['marks', 'age', 'name'];
 const EDITABLE_FIELDS = ['name', 'age', 'email', 'course', 'marks'];
 const STORAGE_KEY = 'registrar:settings:v1';
-const DEFAULTS = Object.freeze({ baseUrl: "http://localhost:8000", demo: false, limit: 10 });
+const DEFAULTS = Object.freeze({ baseUrl: 'https://fastapi-and-postgres-h9dg.onrender.com', demo: false, limit: 10 });
 const REQUEST_TIMEOUT = 10000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -595,6 +595,7 @@ async function loadStudents() {
       state.offline = true;
       setConnection('offline');
     } else {
+      setConnection('offline');
       toast('error', 'Could not load students', err.message);
     }
     render();
