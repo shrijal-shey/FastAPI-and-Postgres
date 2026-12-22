@@ -113,8 +113,14 @@ def get_db():
 
 # Part-8: Create the FastAPI app
 from fastapi import FastAPI , Path , Depends
-
+from fastapi.middleware.cors import CORSMiddleware
 app =  FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins= ["*"],
+    allow_methods= ["*"],
+    allow_headers= ["*"],
+)
 
 
 
